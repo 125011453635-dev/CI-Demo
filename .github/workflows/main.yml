@@ -1,0 +1,24 @@
+
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Display Success Message
+        run: echo "Continuous Integration Setup Successful!"
+
+      - name: Check README File
+        run: test -f README.md
